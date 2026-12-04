@@ -2,22 +2,11 @@
 
 Participant page for the workshop *Creating Interactive Lessons for Online Learning Using Artificial Intelligence and Microsoft Learning Zone for Canvas Integration* (11 November 2026, 2:00 PM to 4:00 PM, Universiti Brunei Darussalam).
 
-## Unlocking stages
+## After the workshop
 
-Stages open when their key is listed in `unlock.json`. The page checks every 20 seconds, so participants never need to refresh.
+The workshop took place on 11 November 2026. Every stage now opens on page load, with no locks, so the page works as a self-paced guide. `unlock.json` and `host.html` are no longer used by the page and are kept only as a record.
 
-| Key | Stage |
-|---|---|
-| `0` | Order of service (also opens by itself at 2:00 PM, 11 November, Brunei time) |
-| `1` | Foundations |
-| `2` | Showcase |
-| `3a` `3b` `3c` `3d` | Hands on: 3a Quick Wok, 3b Prep, 3c Taste, 3d Plate up |
-| `4` | Participant showcase |
-| `5` | Wrap up |
-
-Example: `{ "unlocked": ["1", "2", "3a"] }`
-
-Add `?preview=<your preview code>` to the page address to see every stage.
+The Tea Gathering (stage 4) stays hidden. To show it again, remove `style="display:none"` from `#stage4` and its nav item in `index.html`.
 
 ## Skills
 
