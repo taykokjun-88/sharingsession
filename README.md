@@ -6,7 +6,7 @@ Participant page for the workshop *Creating Interactive Lessons for Online Learn
 
 The workshop took place on 11 November 2026. Every stage now opens on page load, with no locks, so the page works as a self-paced guide. `unlock.json` and `host.html` are no longer used by the page and are kept only as a record.
 
-The Tea Gathering (stage 4) stays hidden. To show it again, remove `style="display:none"` from `#stage4` and its nav item in `index.html`.
+The Tea Gathering (participant gallery) has been removed. Stage 4 is now 自泡 *Brew on your own*: a self study guide in nine steps (choose, prepare, brew, taste, check, adjust, Google Sites, Canvas, refill) with checklists and a self review rubric.
 
 ## Skills
 
