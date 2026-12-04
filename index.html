@@ -169,6 +169,17 @@
   .btn{display:inline-block;background:var(--cinnabar);color:#FFF6EC;text-decoration:none;padding:9px 16px;border-radius:4px;font-weight:600;font-size:.92rem;border:0;cursor:pointer}
   .btn:hover{background:var(--cinnabar-dark)}
   .note{border-left:4px solid var(--gold);background:var(--code);padding:10px 14px;border-radius:0 4px 4px 0;margin:12px 0}
+  .checklist{border:1px dashed var(--line);border-radius:8px;padding:10px 14px;margin:16px 0 4px}
+  .checklist .cl-title{font-weight:700;margin:0 0 6px}
+  .checklist ul{list-style:none;margin:0;padding:0}
+  .checklist li{margin:6px 0}
+  .checklist label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+  .checklist input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--jade)}
+  .checklist input:checked + span{color:var(--muted);text-decoration:line-through}
+  details.faq{border-bottom:1px solid var(--line);padding:8px 0}
+  details.faq summary{cursor:pointer;font-weight:600}
+  details.faq p,details.faq ul{margin:8px 0 4px}
+  details.glossary summary{cursor:pointer;font-weight:700}
   .tick li::marker{content:'☐  '}
   details.prompt{margin:12px 0;border:1px solid var(--line);border-radius:6px;background:var(--code)}
   details.prompt>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px}
@@ -270,6 +281,20 @@
         <li><b>Bring some course material</b> as a <b>Word or PDF file</b>: notes, a reading, or a set of questions from one of your modules. A short topic works best. (Learning Zone accepts Word and PDF, not PowerPoint.)</li>
         <li><b>Check your Canvas access</b>: you should be able to edit a Page in at least one course.</li>
       </ul>
+      <details class="glossary" style="margin-top:12px">
+        <summary>Words we use today</summary>
+        <div class="tbl"><table>
+            <tr><th>Word</th><th>In one sentence</th></tr>
+            <tr><td><b>Prompt</b></td><td>The instruction you type to the AI.</td></tr>
+            <tr><td><b>HTML file</b></td><td>A web page saved as one file. It opens in any browser.</td></tr>
+            <tr><td><b>Preview</b></td><td>Seeing the page working inside the AI tool before you save it.</td></tr>
+            <tr><td><b>Embed</b></td><td>Placing one web page inside another, like a window.</td></tr>
+            <tr><td><b>iframe</b></td><td>The code that makes that window. You paste it into Canvas.</td></tr>
+            <tr><td><b>Publish</b></td><td>Making your Google Site visible to others through a link.</td></tr>
+            <tr><td><b>Canvas safe</b></td><td>HTML that Canvas will not strip out: no JavaScript.</td></tr>
+            <tr><td><b>Skill</b></td><td>A saved, step by step method the AI follows the same way every time.</td></tr>
+        </table></div>
+      </details>
     </div>
   </section>
 
@@ -404,6 +429,14 @@
         <p style="font-size:.9rem;color:var(--muted)">Not installed yet? <a href="https://learningzone.microsoft.com/en-us" target="_blank" rel="noopener">learningzone.microsoft.com</a> <span class="win-only">Only for Windows based devices</span> · <a href="https://www.youtube.com/watch?v=XVApURh8oFc" target="_blank" rel="noopener">Watch the video walkthrough</a></p>
         <div class="note">Any Windows laptop can create lessons. A normal laptop makes lessons of <b>up to 10 slides</b>, so keep your topic short. A <b>Copilot+ PC</b> has no slide limit. Using a Mac? Watch the demo on the main screen or a colleague at your table, then go straight to Gongfu Tea. Your students can open Learning Zone lessons on any device.</div>
         <div class="note">Done already? Great: you have one lesson in Canvas. Next, <b>Gongfu Tea</b> shows you how to brew a lesson exactly the way you want it.</div>
+        <div class="checklist">
+          <p class="cl-title">✓ Before you move on</p>
+          <ul>
+          <li><label><input type="checkbox" data-check="s1-1"> <span>I can open Learning Zone with my UBD account</span></label></li>
+          <li><label><input type="checkbox" data-check="s1-2"> <span>My lesson plays correctly in <b>Play mode</b></span></label></li>
+          <li><label><input type="checkbox" data-check="s1-3"> <span>I copied the web link and added it to a Canvas Module</span></label></li>
+          </ul>
+        </div>
       </div>
     </template>
 
@@ -474,6 +507,14 @@ My material:
 [attach the file, or paste your notes]</pre>
       </details>
       <div class="note"><b>Gongfu Tea takes time to brew.</b> The AI first shows you a plan; check it and reply OK. The file is long, so use <b>Claude</b> or <b>Gemini</b>, and type <b>continue</b> if it stops. Then adjust it over a few rounds in Step 3: a complete lesson is built over several rounds, not one.</div>
+        <div class="checklist">
+          <p class="cl-title">✓ Before you move on</p>
+          <ul>
+          <li><label><input type="checkbox" data-check="s2-1"> <span>I chose <b>one short topic</b>, not a whole chapter</span></label></li>
+          <li><label><input type="checkbox" data-check="s2-2"> <span>I filled in every <b>[square bracket]</b></span></label></li>
+          <li><label><input type="checkbox" data-check="s2-3"> <span>The AI showed me a plan, and I checked it before replying OK</span></label></li>
+          </ul>
+        </div>
       </div>
     </template>
 
@@ -514,6 +555,27 @@ Make a table with: question, the answer the lesson treats as correct, the exact 
 Mark PROBLEM if the answer is not clearly supported by my material, if more than one option could be correct, or if the feedback explanation adds facts that are not in my material.
 Do not change the lesson yet. Only list the problems. After I confirm, fix them using only my material and give me the full updated file.</pre>
         </details>
+        <p id="flavour" style="margin-top:16px"><b>Add more flavour.</b> Visuals, sound and game elements, one change at a time:</p>
+        <details class="prompt">
+          <summary><span class="chev">▶</span><span class="label">Adding flavour · visuals, audio and games</span><span class="hint">Show</span><button class="btn copy" type="button">Copy</button></summary>
+<pre>Add a simple diagram drawn with inline SVG to explain [concept]. Use only labels from my material. Keep everything else the same and give me the full updated file.
+
+Add a 🔊 read-aloud button to every key term and example, using the browser's speechSynthesis in [en-GB / zh-CN / ms-MY], with 0.8x and 1.0x speed buttons.
+
+Turn the self-test into a game: three levels that unlock in order, a badge for each level, a 60 second timer on the final level, and a short celebration when a level is passed. Keep all questions from my material.
+
+Add a short scenario at the start: a realistic problem from [my field] that students solve by the end of the lesson. Show the scenario again at the end with the answer.
+
+Make the design more visual: an icon for each section, a colour theme that suits [my subject], and key ideas shown as cards instead of paragraphs. Do not change any content.</pre>
+        </details>
+        <div class="checklist">
+          <p class="cl-title">✓ Before you move on</p>
+          <ul>
+          <li><label><input type="checkbox" data-check="s3-1"> <span>I tried every tab as a student, with some right and some wrong answers</span></label></li>
+          <li><label><input type="checkbox" data-check="s3-2"> <span>I ran the fact check prompt and fixed every PROBLEM</span></label></li>
+          <li><label><input type="checkbox" data-check="s3-3"> <span>I have the full, final file saved as <code>lesson.html</code></span></label></li>
+          </ul>
+        </div>
       </div>
     </template>
 
@@ -562,6 +624,43 @@ Give me only the HTML in one code block, then tell me in one or two lines what h
         </details>
         <div class="note">Goal for this brew: <b>at least one complete interactive lesson served in Canvas</b>, by either route.</div>
         <div class="note">If the embedded lesson looks cut off in Canvas, increase the <code>height</code> number. If students see a sign in page, check the Google Site's publish setting.</div>
+        <p style="margin:18px 0 4px;font-weight:700;font-size:1.05rem">Stuck? Common questions</p>
+        <details class="faq"><summary>My link starts with <code>file:///</code></summary>
+            <p>That file is only on your own computer, so nobody else can open it. Paste the code into Google Sites (<b>Insert → Embed → Embed code</b>), <b>Publish</b>, and use the link that starts with <b>https://sites.google.com</b>.</p>
+        </details>
+        <details class="faq"><summary>Can I use OneDrive or SharePoint?</summary>
+            <p><b>Yes</b>, with some differences from Google Sites:</p>
+            <ul>
+              <li><b>Sign in:</b> students open it with their UBD Microsoft account. This keeps the lesson inside UBD, but people outside UBD cannot open it.</li>
+              <li><b>OneDrive:</b> an HTML file saved on OneDrive usually downloads, or shows as code, instead of running as a working page.</li>
+              <li><b>SharePoint:</b> building the interactive page in SharePoint needs <b>Copilot in Microsoft 365</b>.</li>
+              <li><b>Licence:</b> UBD's Microsoft licence is the basic education plan, so it is not yet clear which Copilot features are available. This answer will be updated once that is confirmed.</li>
+            </ul>
+            <p>Until then, <b>Google Sites</b> is the route we tested in this workshop.</p>
+        </details>
+        <details class="faq"><summary>Students see a sign in page</summary>
+            <p>In Google Sites: <b>Publish → Manage</b>, and set viewing to <b>Public</b>. Then publish again.</p>
+        </details>
+        <details class="faq"><summary>The lesson looks cut off in Google Sites or Canvas</summary>
+            <p>In Google Sites, drag the embed box larger. In Canvas, raise the <code>height</code> number in the iframe code.</p>
+        </details>
+        <details class="faq"><summary>The AI stopped halfway</summary>
+            <p>Type <b>continue</b>. When it has finished, ask for the full file in one code block.</p>
+        </details>
+        <details class="faq"><summary>I changed the lesson, but the Site still shows the old one</summary>
+            <p>In Google Sites, edit the embed, paste the new code, then <b>Publish</b> again.</p>
+        </details>
+        <details class="faq"><summary>Where is the HTML editor in Canvas?</summary>
+            <p>Edit the Page, then click <code>&lt;/&gt;</code> at the bottom right of the editor.</p>
+        </details>
+        <div class="checklist">
+          <p class="cl-title">✓ Before you move on</p>
+          <ul>
+          <li><label><input type="checkbox" data-check="s4-1"> <span>My Google Site is published, and the link starts with <b>https://sites.google.com</b></span></label></li>
+          <li><label><input type="checkbox" data-check="s4-2"> <span>I opened the link in a private window, and it works without signing in</span></label></li>
+          <li><label><input type="checkbox" data-check="s4-3"> <span>The lesson appears in my Canvas course</span></label></li>
+          </ul>
+        </div>
       </div>
       <div class="card" id="tracking">
         <h3><span class="brush">茶记</span>Taking notes on every cup: track student results in Google Sheets</h3>
@@ -666,6 +765,7 @@ Do not guess beyond the data.</pre>
         </blockquote>
         <p>This is a <b>teacher led</b> gamified learning game: designed by the lecturer who teaches the course, for their own students, and built with AI.</p>
         <div class="note"><b>Just for tasting today.</b> Building a game like this needs extra knowledge and skills, and it is <b>not part of today&#39;s workshop</b>. It is shared to show where Gongfu Tea can lead.</div>
+        <p style="margin-bottom:0">Want a game like this? Start with the game prompt in <a href="#flavour">Adding flavour</a>, then build it up over several rounds.</p>
       </div>
     </template>
   </section>
@@ -957,6 +1057,21 @@ function fallbackCopy(text, done) {
   try { document.execCommand('copy'); done(); } catch (err) {}
   ta.remove();
 }
+
+// Checklists: ticks are remembered in this browser only
+document.addEventListener('change', e => {
+  const c = e.target.closest('input[data-check]');
+  if (!c) return;
+  try { localStorage.setItem('teaCheck:' + c.dataset.check, c.checked ? '1' : ''); } catch (err) {}
+});
+function restoreChecks() {
+  document.querySelectorAll('input[data-check]:not([data-restored])').forEach(c => {
+    c.dataset.restored = '1';
+    try { c.checked = localStorage.getItem('teaCheck:' + c.dataset.check) === '1'; } catch (err) {}
+  });
+}
+new MutationObserver(restoreChecks).observe(document.body, { childList: true, subtree: true });
+restoreChecks();
 
 // Tasting Table gallery: reads the Google Form responses sheet (shared as "anyone with the link can view")
 const SHEET = 'https://docs.google.com/spreadsheets/d/13m-46SXWrROOEGwEVsn_uFwgtMiTuX2rmniCMucz7jY/gviz/tq?gid=619234008&headers=1';
